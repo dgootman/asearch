@@ -1,24 +1,20 @@
-[tool.poetry]
+[project]
 name = "asearch"
 version = "0.1.0"
-description = ""
-authors = ["David Gootman <gootman@gmail.com>"]
-readme = "README.md"
+authors = [{ name = "David Gootman", email = "gootman@gmail.com" }]
+requires-python = ">=3.10,<4"
+dependencies = [
+    "beautifulsoup4>=4.12.2,<5",
+    "fastapi>=0.95.1,<0.96",
+    "fastapi-cache2>=0.2.1,<0.3",
+    "loguru>=0.7.0,<0.8",
+    "requests>=2.30.0,<3",
+    "uvicorn[standard]>=0.22.0,<0.23",
+]
 
-[tool.poetry.dependencies]
-python = "^3.10"
-beautifulsoup4 = "^4.12.2"
-fastapi = "^0.95.1"
-fastapi-cache2 = "^0.2.1"
-loguru = "^0.7.0"
-requests = "^2.30.0"
-uvicorn = {extras = ["standard"], version = "^0.22.0"}
-
-[tool.poetry.group.dev.dependencies]
-isort = "^5.13.2"
-black = "^23.12.1"
-pylint = "^3.0.3"
-
-[build-system]
-requires = ["poetry-core"]
-build-backend = "poetry.core.masonry.api"
+[dependency-groups]
+dev = [
+    "isort>=5.13.2,<6",
+    "black>=23.12.1,<24",
+    "pylint>=3.0.3,<4",
+]
