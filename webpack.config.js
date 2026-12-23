@@ -1,18 +1,14 @@
 const path = require('path');
-const HtmlWebpackPlugin = require('html-webpack-plugin');
-const MiniCssExtractPlugin = require('mini-css-extract-plugin');
+const HtmlBundlerPlugin = require('html-bundler-webpack-plugin');
 
 module.exports = {
     mode: 'production',
-    entry: './src/index.tsx',
     devtool: 'inline-source-map',
     plugins: [
-        new HtmlWebpackPlugin({
-            title: 'ASearch',
-            favicon: './src/favicon.png',
-        }),
-        new MiniCssExtractPlugin({
-            filename: '[name].[contenthash:8].css',
+        new HtmlBundlerPlugin({
+            entry: { index: './src/index.html' },
+            js: { filename: '[name].[contenthash:8].js' },
+            css: { filename: '[name].[contenthash:8].css' },
         }),
     ],
     module: {
@@ -24,7 +20,11 @@ module.exports = {
             },
             {
                 test: /\.css$/i,
-                use: [MiniCssExtractPlugin.loader, 'css-loader'],
+                use: 'css-loader',
+            },
+            {
+                test: /\.png$/,
+                type: 'asset/resource',
             },
         ],
     },
@@ -33,12 +33,15 @@ module.exports = {
     },
     optimization: {
         splitChunks: {
-            // include all types of chunks
-            chunks: 'all',
+            cacheGroups: {
+                vendors: {
+                    test: /[\\/]node_modules[\\/].*\.[cm]?js$/,
+                    chunks: "all",
+                },
+            },
         },
     },
     output: {
-        filename: '[name].[chunkhash:8].js',
         path: path.resolve(__dirname, 'dist'),
         clean: true,
     },
