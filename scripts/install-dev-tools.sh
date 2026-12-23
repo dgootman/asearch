@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-set -e
+set -euo pipefail
 
-if ! command -v uv >/dev/null; then
-    python -m pip install uv
+export PATH="$HOME/.local/bin:$PATH"
+if ! command -v mise >/dev/null; then
+    curl -fsSL https://mise.run | sh
 fi
-uv sync --locked
 
-sudo apt update
-sudo apt install -y npm
-npm install
+mise trust
+mise install
+mise run setup

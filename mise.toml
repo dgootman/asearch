@@ -1,0 +1,21 @@
+[tools]
+python = "3.10"
+node = "22" # Includes npm
+uv = "0.13.9"
+
+[tasks.setup]
+description = "Install locked Python and frontend dependencies"
+run = ["uv sync --locked", "npm ci"]
+
+[tasks.build]
+description = "Build the frontend into dist/"
+run = "npm run build"
+
+[tasks.watch]
+description = "Rebuild the frontend on changes"
+run = "npm run watch"
+
+[tasks.dev]
+description = "Build the frontend and serve the app with Python reload"
+depends = ["build"]
+run = "uv run --locked uvicorn app:app --reload"
