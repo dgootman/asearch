@@ -4,11 +4,6 @@
 
 ARG PYTHON_VERSION=3.10
 
-FROM python:${PYTHON_VERSION} AS python-builder
-RUN pip install poetry
-COPY pyproject.toml ./
-RUN poetry export -f requirements.txt --without-hashes --output requirements.txt
-
 FROM node AS node-builder
 WORKDIR /app
 COPY package.json tsconfig.json webpack.config.js ./
@@ -17,8 +12,10 @@ RUN npm install && npm run build
 
 FROM python:${PYTHON_VERSION}-slim
 WORKDIR /app
-COPY --from=python-builder requirements.txt ./
-RUN pip install -r requirements.txt
+COPY pyproject.toml uv.lock ./
+RUN --mount=from=ghcr.io/astral-sh/uv:0.13.9,source=/uv,target=/bin/uv \
+    uv sync --locked --no-dev --no-cache
+ENV PATH="/app/.venv/bin:$PATH"
 COPY --from=node-builder /app/dist/ dist/
 COPY app.py .
 EXPOSE 8000
