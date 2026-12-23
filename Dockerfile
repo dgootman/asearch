@@ -2,13 +2,13 @@
 
 # Based on https://www.docker.com/blog/containerized-python-development-part-1/
 
-ARG PYTHON_VERSION=3.10
+ARG PYTHON_VERSION=3.12
 
-FROM node AS node-builder
+FROM node:22-slim AS node-builder
 WORKDIR /app
-COPY package.json tsconfig.json webpack.config.js ./
+COPY package.json package-lock.json tsconfig.json webpack.config.js ./
 COPY src/ src/
-RUN npm install && npm run build
+RUN npm ci && npm run build
 
 FROM python:${PYTHON_VERSION}-slim
 WORKDIR /app
